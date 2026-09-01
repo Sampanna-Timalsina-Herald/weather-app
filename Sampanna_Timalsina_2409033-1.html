@@ -1,39 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sampanna| Weather App</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="Sampanna_Timalsina_2409033.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather | Sampanna Timalsina</title>
+  <meta name="description" content="A clean, live weather lookup by city, fetched directly from the OpenWeatherMap API with no backend.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Sampanna_Timalsina_2409033.css">
 </head>
 <body>
-    <header>
-            <h1>Wether App</h1>
+  <div class="page">
+    <header class="topbar">
+      <span class="brand">Weather</span>
+      <span class="brand-sub">by Sampanna Timalsina</span>
     </header>
 
-    <div class="container">
-        <div class="search">
-            <i class='bx bxs-map' ></i>
-            <input id="cityInput"type="text" placeholder="Enter the City">
-            <button id= "button"class="bx bxs-search"></button>
+    <main class="card" id="card">
+      <form class="search" id="searchForm" autocomplete="off">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.32l50.06,50.06a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg>
+        <input id="cityInput" type="text" placeholder="Search a city" aria-label="City name" required>
+        <button id="searchButton" type="submit" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
+        </button>
+      </form>
+
+      <div class="locate-row">
+        <button type="button" id="locateButton" class="locate-btn">
+          <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,64a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64Zm0,112a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm88-104.28V32a8,8,0,0,0-16,0V71.72a88.18,88.18,0,0,0-80-80V32a8,8,0,0,0-16,0V71.72a88.18,88.18,0,0,0-80,80H32a8,8,0,0,0,0,16H71.72a88.18,88.18,0,0,0,80,80V240a8,8,0,0,0,16,0V199.72a88.18,88.18,0,0,0,80-80H240a8,8,0,0,0,0-16Z"></path></svg>
+          Use my location
+        </button>
+      </div>
+
+      <div id="statusBox" class="status" hidden></div>
+
+      <section id="result" class="result" hidden>
+        <div class="result-top">
+          <div>
+            <h1 id="cityname" class="city"></h1>
+            <p id="country" class="sub"></p>
+            <p id="date" class="sub"></p>
+          </div>
+          <img id="weathericon" class="icon" alt="" width="64" height="64">
         </div>
-       <h1 id="cityname"></h1><br>
-       <h6 id="country"></h6><br>
-       <p id="weatherCondition"></p><br>
-       <p id="temperature"></p><br>
-       <p id="feelsliketemp"></p>
-       <p id="pressure"></p><br>
-       <p id="windspeed"></p><br>
-       <p id="date"></p><br>
-       <p id="humidity"></p><br>
-       <img id="weathericon">
-    </div>
-    <script src="Sampanna_Timalsina_2409033.js"></script>     
 
-<footer>
-    Copyright@Sampanna Timalsina__2409033
- </footer>
+        <div class="temp-row">
+          <span id="temperature" class="temp"></span>
+          <span id="weatherCondition" class="condition"></span>
+        </div>
+        <p id="feelsliketemp" class="feels"></p>
 
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Humidity</span>
+            <span id="humidity" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Wind</span>
+            <span id="windspeed" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Pressure</span>
+            <span id="pressure" class="stat-value"></span>
+          </div>
+        </div>
+      </section>
+
+      <div id="skeleton" class="skeleton" hidden>
+        <div class="sk-line sk-w60"></div>
+        <div class="sk-line sk-w40"></div>
+        <div class="sk-line sk-w80 sk-big"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <a href="https://sampanna0.com.np">sampanna0.com.np</a>
+    </footer>
+  </div>
+
+  <script src="Sampanna_Timalsina_2409033.js"></script>
 </body>
 </html>
